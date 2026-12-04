@@ -1,44 +1,21 @@
-# HTML Hello
+# Orbit Creator Studio
 
-El boilerplate más básico para cualquier estudiante de 4Geeks Academy, empieza tu primer sitio web desde cero.
+Panel de analítica de campañas de Instagram, TikTok y YouTube. Abre el proyecto con cualquier servidor estático, por ejemplo `python3 -m http.server 8000`, y visita `http://localhost:8000`. También puedes utilizar el servidor Flask original. La aplicación no necesita servicios externos.
 
-> Tienes un video tutorial sobre [cómo usar esta plantilla para crear tu primer sitio web aquí](https://youtu.be/dfbDCMu_p-0).
+## Desarrollo
 
-## ¿Qué hacer a continuación?
+- [index.html](./index.html): estructura accesible, navegación y regiones del panel.
+- [js/analytics.js](./js/analytics.js): catálogo de productos, observaciones diarias, filtros y fórmulas.
+- [js/dashboard.js](./js/dashboard.js): coordinación de controles, agrupaciones, navegación y exportación CSV.
+- [js/ui.js](./js/ui.js) y [js/reports.js](./js/reports.js): componentes, gráficos, tablas, rankings y alertas.
+- [styles/input.css](./styles/input.css): entrada de Tailwind v4, sin reglas personalizadas. La hoja compilada se incluye para poder servir el sitio directamente.
 
-Crea un archivo `index.html` con [la estructura básica de HTML](https://4geeks.com/es/lesson/what-is-html-learn-html-es#estructura-de-pgina) y ve el resultado en vivo corriendo un servidor web utilizando el siguiente comando:
+Ejecuta `npm ci` para instalar las herramientas de compilación, `npm run build` para regenerar los estilos, `npm run watch` para recompilarlos mientras editas y `npm test` para verificar los cálculos.
 
-```bash
-$ pip3 install flask && python3 server.py
-```
+## Cómo interpretar las cifras
 
-- Puedes crear tantos archivos HTML cómo desees.
-- También puedes crear archivos CSS e importarlos en tu página web utilizando una etiqueta `<link>` ubicándola entre las etiquetas `<head></head>`, de la siguiente manera:
+Cada observación corresponde a una campaña en un día. Los datos ficticios se generan de forma determinista con respecto a la fecha local actual. Las comparaciones utilizan los días inmediatamente anteriores al intervalo elegido, con igual duración y los mismos filtros. El alcance es acumulado, no una estimación de usuarios únicos entre redes.
 
-```html
-<head>
-  ...
-  <link rel="stylesheet" type="text/css" href="styles.css">
-  ...
-</head>
-```
+Una conversión es un pedido; solo las ventas confirmadas generan comisiones. Cada venta confirmada contiene una unidad. Los precios de A, B y C son 50, 120 y 80 euros: la creadora gana el 15 %, no la facturación bruta. El ROI descuenta los costes de las comisiones. Los porcentajes agregados se calculan sobre sumas, no como medias de porcentajes.
 
-- Si deseas usar Tailwind CSS, agrégalo de forma opcional mediante el CDN oficial de Tailwind CSS v4 dentro del mismo `<head>`:
-
-```html
-<head>
-  ...
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <link rel="stylesheet" type="text/css" href="styles.css">
-  ...
-</head>
-```
-
-
-## Agradecimientos
-
-Esta y otras plantillas son utilizadas para [aprender a programar](https://4geeksacademy.com/es/aprender-a-programar/aprender-a-programar-desde-cero) por parte de los alumnos de 4Geeks Academy [Coding Bootcamp](https://4geeksacademy.com/us/coding-bootcamp). 
-
-Realizado por [Alejandro Sánchez](https://twitter.com/alesanchezr) y muchos otros contribuyentes. 
-
-Conoce más sobre nuestros [Cursos de Programación](https://4geeksacademy.com/es/curso-de-programacion-desde-cero/?lang=es) para convertirte en [Full Stack Developer](https://4geeksacademy.com/es/desarrollador-full-stack/desarrollador-full-stack), o nuestro [Data Science Bootcamp](https://4geeksacademy.com/es/coding-bootcamps/curso-datascience-machine-learning).
+La búsqueda de campañas y los selectores afectan a todo el informe, incluido el CSV. Las tablas se ordenan pulsando sus encabezados. En la evolución temporal, la línea continua se lee sobre el eje izquierdo (euros) y la discontinua sobre el derecho (pedidos); cada punto suma los resultados de su intervalo.

@@ -1,0 +1,14 @@
+{
+  "name": "signal-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tailwindcss -i ./styles/input.css -o ./styles/dashboard.css --minify",
+    "watch": "tailwindcss -i ./styles/input.css -o ./styles/dashboard.css --watch",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
